@@ -26,10 +26,10 @@ A ordem segue a do curso: condicionais → laços → vetores → funções. Ass
 | 04 | [Menu inicial: Club, Reservar, Festa, Painel](dia-04-menu-inicial/) | `escolha...caso` | as rotas principais do site | ⬜ |
 | 05 | [Produto esgotado no dia](dia-05-produto-esgotado/) | cálculo e condição: saldo = lote − reservas | checar o lote do dia | ⬜ |
 | 06 | [Trilha de patinhas: prêmio na 10ª, começa a próxima trilha](dia-06-trilha-patinhas/) | contadores | tabela `trilhas` | ⬜ |
-| 07 | Cardápio com produtos e preços | `para` e vetores | tabela `produtos` | ⬜ |
-| 08 | Carrinho: quantidades e total | acumuladores com vetor | calcular o total no servidor | ⬜ |
-| 09 | Guardar vários membros sem repetir o número | busca linear | tabela `membros`, evitar duplicado | ⬜ |
-| 10 | "De onde vieram": contar as origens + matriz de reservas (produtos × dias da semana) | contagem em vetor, matrizes | contar `origens`, relatório semanal | ⬜ |
+| 07 | [Cardápio com produtos e preços](dia-07-cardapio/) | `para` e vetores | tabela `produtos` | ⬜ |
+| 08 | [Carrinho: quantidades e total](dia-08-carrinho/) | acumuladores com vetor | calcular o total no servidor | ⬜ |
+| 09 | [Guardar vários membros sem repetir o número](dia-09-membros-sem-repetir/) | busca linear | tabela `membros`, evitar duplicado | ⬜ |
+| 10 | ["De onde vieram": contar as origens + matriz de reservas (produtos × dias da semana)](dia-10-origens-e-matriz/) | contagem em vetor, matrizes | contar `origens`, relatório semanal | ⬜ |
 | 11 | Organizar em funções + [Login, Nível 2](dia-11-login-nivel-2/) | funções e procedimentos, recursividade | hash, bloqueio, log de auditoria | ⬜ |
 | 12 | Validar WhatsApp: DDD + 8 (fixo) ou DDD + 9 (celular) | função + biblioteca Texto | regra do número | ⬜ |
 | 13 | Prazo de reserva encerrado | função + biblioteca Calendario | prazo validado no servidor | ⬜ |
