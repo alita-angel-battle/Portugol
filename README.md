@@ -31,11 +31,11 @@ A ordem segue a do curso: condicionais → laços → vetores → funções. Ass
 | 09 | [Guardar vários membros sem repetir o número](dia-09-membros-sem-repetir/) | busca linear | tabela `membros`, evitar duplicado | ⬜ |
 | 10 | ["De onde vieram": contar as origens + matriz de reservas (produtos × dias da semana)](dia-10-origens-e-matriz/) | contagem em vetor, matrizes | contar `origens`, relatório semanal | ⬜ |
 | 11 | Organizar em funções + [Login, Nível 2](dia-11-login-nivel-2/) | funções e procedimentos, recursividade | hash, bloqueio, log de auditoria | ⬜ |
-| 12 | Validar WhatsApp: DDD + 8 (fixo) ou DDD + 9 (celular) | função + biblioteca Texto | regra do número | ⬜ |
-| 13 | Prazo de reserva encerrado | função + biblioteca Calendario | prazo validado no servidor | ⬜ |
-| 14 | Encomenda de festa com antecedência mínima | função + biblioteca Calendario | tabela `encomendas` | ⬜ |
-| 15 | Ponto de retirada mais perto, por **bairro e CEP de Vitória** | vetores paralelos | ordenar `pontos_de_venda` | ⬜ |
-| 16 | Resumo + mensagem pronta do WhatsApp com código | juntar textos, `Util.sorteia` | criar reserva + gerar código | ⬜ |
+| 12 | [Validar WhatsApp: DDD + 8 (fixo) ou DDD + 9 (celular)](dia-12-validar-whatsapp/) | função + biblioteca Texto | regra do número | ⬜ |
+| 13 | [Prazo de reserva encerrado](dia-13-prazo-reserva/) | função + biblioteca Calendario | prazo validado no servidor | ⬜ |
+| 14 | [Encomenda de festa com antecedência mínima](dia-14-encomenda-festa/) | função + biblioteca Calendario | tabela `encomendas` | ⬜ |
+| 15 | [Ponto de retirada mais perto, por **bairro e CEP de Vitória**](dia-15-ponto-retirada/) | vetores paralelos | ordenar `pontos_de_venda` | ⬜ |
+| 16 | [Resumo + mensagem pronta do WhatsApp com código](dia-16-resumo-reserva/) | juntar textos, `Util.sorteia` | criar reserva + gerar código | ⬜ |
 | 17 | Painel: marcar "pago + retirado" + [Login, Nível 3](dia-17-login-nivel-3/) | estados + vetores paralelos | cadastro, confirmação por e-mail, recuperação de senha | ⬜ |
 | 18 | Juntar tudo e preparar a apresentação | revisão | 🎉 | ⬜ |
 
