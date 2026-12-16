@@ -3,6 +3,8 @@
 > **Parte do site:** página 6, Painel da dona.
 > Só a dona do Coelho Café pode ver as reservas, então o painel começa pedindo uma senha.
 
+> 🚀 **Já programa?** Depois deste básico, faça o [Nível 2](NIVEL-2.md): o mesmo login com hash, bloqueio progressivo e log de auditoria, como num sistema de verdade.
+
 ## O que eu vou aprender hoje
 
 - **Variável**: uma "caixinha" com nome, onde o programa guarda um valor.
