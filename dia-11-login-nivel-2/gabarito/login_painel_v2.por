@@ -1,6 +1,6 @@
 programa
 {
-	// Dia 01 · Nível 2 · Login do Painel da dona, como num sistema de verdade
+	// Dia 11 · Login do Painel da dona, Nível 2: como num sistema de verdade
 	// GABARITO: só abra depois de tentar no caderno!
 
 	inclua biblioteca Texto --> tx
@@ -19,9 +19,10 @@ programa
 	const inteiro MODULO_HASH = 1000003
 
 	// ===== Log de auditoria (em Java: um List<String> ou um Logger) =====
-	cadeia log_eventos[TAMANHO_LOG]
-	inteiro total_eventos = 0
+	cadeia logEventos[TAMANHO_LOG]
+	inteiro totalEventos = 0
 
+	// Função responsável pelo fluxo principal: pede usuário e senha até entrar ou travar.
 	funcao inicio()
 	{
 		inteiro tentativas = 0
@@ -32,7 +33,7 @@ programa
 
 		escreva("=== Painel da dona · Coelho Café ===\n")
 
-		enquanto (nao autenticado e nao travado)
+		enquanto ((nao autenticado) e (nao travado))
 		{
 			escreva("\nUsuário: ")
 			leia(usuario)
@@ -42,12 +43,12 @@ programa
 			se (autenticar(usuario, senha))
 			{
 				autenticado = verdadeiro
-				registrar_evento(usuario, "SUCESSO")
+				registrarEvento(usuario, "SUCESSO")
 			}
 			senao
 			{
 				tentativas++
-				registrar_evento(usuario, "FALHA " + tentativas + "/" + MAX_TENTATIVAS)
+				registrarEvento(usuario, "FALHA " + tentativas + "/" + MAX_TENTATIVAS)
 				escreva("Usuário ou senha inválidos.\n")
 
 				se (tentativas == MAX_TENTATIVAS)
@@ -58,7 +59,7 @@ programa
 					se (bloqueios == MAX_BLOQUEIOS)
 					{
 						travado = verdadeiro
-						registrar_evento(usuario, "CONTA TRAVADA")
+						registrarEvento(usuario, "CONTA TRAVADA")
 					}
 					senao
 					{
@@ -77,27 +78,35 @@ programa
 			escreva("\nAcesso travado por segurança. Peça o desbloqueio ao suporte.\n")
 		}
 
-		mostrar_log()
+		mostrarLog()
 	}
 
-	// Usuário e senha conferem? Compara HASHES, nunca a senha em texto.
+	// Função responsável por dizer se usuário e senha conferem.
+	// Compara HASHES, nunca a senha em texto.
 	funcao logico autenticar(cadeia usuario, cadeia senha)
 	{
-		inteiro hash_digitado = gerar_hash(senha)   // calcula sempre, mesmo com usuário errado
+		inteiro hashDigitado = gerarHash(senha)   // calcula sempre, mesmo com usuário errado
 
-		retorne usuario == USUARIO_DONA e hash_digitado == HASH_SENHA_DONA
+		retorne (usuario == USUARIO_DONA) e (hashDigitado == HASH_SENHA_DONA)
 	}
 
-	// hash = (hash * 31 + código da letra) % MODULO_HASH, letra por letra
-	funcao inteiro gerar_hash(cadeia texto)
+	// Função responsável por gerar o hash de um texto:
+	// hash = (hash * 31 + código da letra) % MODULO_HASH, letra por letra.
+	funcao inteiro gerarHash(cadeia texto)
 	{
 		inteiro hash = 0
 		inteiro tamanho = tx.numero_caracteres(texto)
+		inteiro tamanhoAlfabeto = tx.numero_caracteres(ALFABETO)
 
 		para (inteiro i = 0; i < tamanho; i++)
 		{
 			cadeia letra = tx.extrair_subtexto(texto, i, i + 1)
-			inteiro codigo = tx.posicao_texto(letra, ALFABETO, 0) + 1   // letra fora do alfabeto vale 0
+			inteiro codigo = tx.posicao_texto(letra, ALFABETO, 0) + 1
+
+			se (codigo == 0)   // letra fora do alfabeto (espaço, acento...) também precisa mudar o hash
+			{
+				codigo = tamanhoAlfabeto + 1
+			}
 
 			hash = (hash * 31 + codigo) % MODULO_HASH
 		}
@@ -105,12 +114,12 @@ programa
 		retorne hash
 	}
 
-	// O sistema "dorme": 5 s, 10 s, 20 s... (backoff exponencial)
-	funcao bloquear(cadeia usuario, inteiro numero_bloqueio)
+	// Procedimento responsável pelo bloqueio: o sistema "dorme" 5 s, 10 s, 20 s... (backoff exponencial).
+	funcao bloquear(cadeia usuario, inteiro numeroBloqueio)
 	{
-		inteiro segundos = BLOQUEIO_BASE_SEG * potencia_de_2(numero_bloqueio - 1)
+		inteiro segundos = BLOQUEIO_BASE_SEG * potenciaDe2(numeroBloqueio - 1)
 
-		registrar_evento(usuario, "BLOQUEIO " + segundos + "s")
+		registrarEvento(usuario, "BLOQUEIO " + segundos + "s")
 		escreva("Muitas tentativas. Aguarde ", segundos, " segundos.\n")
 
 		para (inteiro restante = segundos; restante > 0; restante--)
@@ -122,7 +131,8 @@ programa
 		escreva("\nPode tentar de novo.\n")
 	}
 
-	funcao inteiro potencia_de_2(inteiro expoente)
+	// Função responsável por calcular 2 elevado ao expoente.
+	funcao inteiro potenciaDe2(inteiro expoente)
 	{
 		inteiro resultado = 1
 
@@ -134,22 +144,24 @@ programa
 		retorne resultado
 	}
 
-	funcao registrar_evento(cadeia usuario, cadeia evento)
+	// Procedimento responsável por guardar um evento no log, sem estourar o vetor.
+	funcao registrarEvento(cadeia usuario, cadeia evento)
 	{
-		se (total_eventos < TAMANHO_LOG)   // protege o vetor contra estouro
+		se (totalEventos < TAMANHO_LOG)
 		{
-			log_eventos[total_eventos] = "[" + u.tempo_decorrido() + " ms] " + usuario + " · " + evento
-			total_eventos++
+			logEventos[totalEventos] = "[" + u.tempo_decorrido() + " ms] " + usuario + " · " + evento
+			totalEventos++
 		}
 	}
 
-	funcao mostrar_log()
+	// Procedimento responsável por mostrar o log de auditoria.
+	funcao mostrarLog()
 	{
 		escreva("\n--- Log de auditoria ---\n")
 
-		para (inteiro i = 0; i < total_eventos; i++)
+		para (inteiro i = 0; i < totalEventos; i++)
 		{
-			escreva(log_eventos[i], "\n")
+			escreva(logEventos[i], "\n")
 		}
 	}
 }
