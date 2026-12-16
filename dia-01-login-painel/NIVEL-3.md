@@ -108,7 +108,7 @@ funcao logico email_valido(cadeia email)
 funcao inteiro buscar_usuario(cadeia email)               // -1 = não existe
 definir_senha(inteiro i, cadeia senha)                    // salt novo + hash
 enviar_codigo_confirmacao(inteiro i)
-enviar_email(cadeia para, cadeia texto)
+enviar_email(cadeia destinatario, cadeia texto)
 funcao cadeia gerar_salt()
 funcao inteiro gerar_hash(cadeia texto)                   // o mesmo do Nível 2
 funcao inteiro ler_numero()                               // não quebra com letras

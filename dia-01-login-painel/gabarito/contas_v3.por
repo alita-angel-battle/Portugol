@@ -240,7 +240,7 @@ programa
 		inteiro agora = u.tempo_decorrido()
 		se (agora < bloqueado_ate[i])
 		{
-			inteiro faltam = (bloqueado_ate[i] - agora) / 1000 + 1
+			inteiro faltam = (bloqueado_ate[i] - agora + 999) / 1000   // arredonda para cima
 			registrar_evento(email, "LOGIN RECUSADO: bloqueado")
 			escreva("Muitas tentativas. Tente de novo em ", faltam, " s.\n")   // numa API: HTTP 429
 			retorne
@@ -549,11 +549,11 @@ programa
 		retorne -1
 	}
 
-	funcao enviar_email(cadeia para, cadeia texto)
+	funcao enviar_email(cadeia destinatario, cadeia texto)
 	{
 		se (total_emails < MAX_EMAILS)
 		{
-			email_para[total_emails] = para
+			email_para[total_emails] = destinatario
 			email_texto[total_emails] = texto
 			total_emails++
 		}
