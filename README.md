@@ -16,7 +16,7 @@ Aqui o objetivo **não é ter um programa bonito funcionando**. O objetivo é **
 
 | Dia | Parte do site | Lógica que eu treino | Na API isso vira… | Feito |
 |---|---|---|---|---|
-| 01 | [Login do painel da dona](dia-01-login-painel/) + [Nível 2](dia-01-login-painel/NIVEL-2.md) | variáveis, `faca...enquanto`; hash, bloqueio progressivo, log | rota de login da dona | ⬜ |
+| 01 | [Login do painel da dona](dia-01-login-painel/) + [Nível 2](dia-01-login-painel/NIVEL-2.md) + [Nível 3](dia-01-login-painel/NIVEL-3.md) | variáveis, `faca...enquanto`; hash, bloqueio progressivo, log; cadastro, e-mail, recuperação | rota de login da dona | ⬜ |
 | 02 | Menu inicial: Club, Reservar, Festa, Painel | `escolha...caso` | as rotas principais do site | ⬜ |
 | 03 | Cadastro no Club: nome e WhatsApp obrigatórios | `se...senao`, campo vazio | validar campos obrigatórios | ⬜ |
 | 04 | Validar WhatsApp: DDD + 8 (fixo) ou DDD + 9 (celular) | contar caracteres | regra do número | ⬜ |
